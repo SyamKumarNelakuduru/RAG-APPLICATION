@@ -1,0 +1,48 @@
+.panel {
+  background: #ffffff;
+  border: 1px solid #d7e1ea;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 22px rgba(10, 35, 66, 0.07);
+}
+
+h2 {
+  margin-bottom: 6px;
+  color: #0d2438;
+}
+
+p {
+  color: #50657a;
+  margin-bottom: 16px;
+}
+
+.upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 130px;
+  border: 2px dashed #a5bfd6;
+  border-radius: 12px;
+  color: #3f5c75;
+  background: #f9fcff;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+
+.upload-box input {
+  display: none;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1273d6;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0f63b7;
+}

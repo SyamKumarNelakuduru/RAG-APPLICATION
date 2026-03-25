@@ -1,0 +1,46 @@
+<div class="chat-wrapper">
+  <header class="chat-header">
+    <span class="chat-header-icon">&#129302;</span>
+    <span>RAG Chat Assistant</span>
+  </header>
+
+  <div class="messages-area" #messagesContainer>
+    @if (messages.length === 0) {
+      <p class="empty-hint">Ask a question to get started.</p>
+    }
+
+    @for (msg of messages; track $index) {
+      <div class="message-row" [class.user-row]="msg.role === 'user'" [class.assistant-row]="msg.role === 'assistant'">
+        <div class="bubble" [class.user-bubble]="msg.role === 'user'" [class.assistant-bubble]="msg.role === 'assistant'">
+          {{ msg.content }}
+        </div>
+      </div>
+    }
+
+    @if (loading) {
+      <div class="message-row assistant-row">
+        <div class="bubble assistant-bubble thinking">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+      </div>
+    }
+  </div>
+
+  @if (errorMessage) {
+    <p class="error-banner">{{ errorMessage }}</p>
+  }
+
+  <div class="input-area">
+    <input
+      type="text"
+      class="chat-input"
+      [(ngModel)]="question"
+      placeholder="Message RAG Chat..."
+      [disabled]="loading"
+      (keydown)="onEnter($event)"
+    />
+    <button class="send-btn" (click)="sendMessage()" [disabled]="loading || !question.trim()" aria-label="Send message">
+      &#10148;
+    </button>
+  </div>
+</div>

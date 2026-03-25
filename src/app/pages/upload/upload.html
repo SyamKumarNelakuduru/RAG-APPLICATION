@@ -1,0 +1,15 @@
+<h2>Upload Document</h2>
+
+<input type="file" (change)="onFileSelected($event)" />
+
+<br /><br />
+
+<button (click)="uploadFile()">Upload</button>
+
+<p *ngIf="selectedFile">
+  Selected: {{ selectedFile.name }}
+</p>
+
+<p *ngIf="uploadMessage">
+  {{ uploadMessage }}
+</p>
